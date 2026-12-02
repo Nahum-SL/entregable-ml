@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Laboratorio interactivo de Computer Vision con JavaScript y Machine Learning."
+    />
+
+    <title>VisionLab | Computer Vision</title>
+
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">V</div>
+
+          <div>
+            <h1>VisionLab</h1>
+            <span>Computer Vision</span>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <span class="section-label">WORKSPACE</span>
+
+          <nav class="navigation" aria-label="Main navigation">
+            <button
+              class="nav-item active"
+              data-view="dashboard"
+              aria-current="page"
+            >
+              <span class="nav-icon">⌂</span>
+              Dashboard
+            </button>
+
+            <button class="nav-item" data-view="classifier">
+              <span class="nav-icon">▧</span>
+              Image Classifier
+            </button>
+
+            <button class="nav-item" data-view="face-mesh">
+              <span class="nav-icon">◎</span>
+              Face Mesh
+            </button>
+
+            <button class="nav-item" data-view="glasses">
+              <span class="nav-icon">◉</span>
+              Glasses Filter
+            </button>
+
+            <button class="nav-item" data-view="hand-gesture">
+              <span class="nav-icon"></span>
+              Hand Gesture
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="status-indicator"></div>
+
+          <div>
+            <strong>System Ready</strong>
+            <span>Local environment</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <span class="breadcrumb">Workspace / </span>
+            <strong id="current-page">Dashboard</strong>
+          </div>
+
+          <div class="topbar-right">
+            <span class="technology-tag">JavaScript</span>
+            <span class="technology-tag">ml5.js</span>
+            <span class="technology-tag">p5.js</span>
+          </div>
+        </header>
+
+        <div class="page-container">
+          <!-- Dashboard -->
+          <section id="dashboard-view" class="view active">
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">COMPUTER VISION LAB</span>
+                <h2>Dashboard</h2>
+
+                <p>
+                  Explore interactive Machine Learning and Computer Vision
+                  functionalities.
+                </p>
+              </div>
+
+              <span class="system-badge">
+                <span></span>
+                Operational
+              </span>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat-card">
+                <span class="stat-label">Available modules</span>
+                <strong>04</strong>
+                <span class="stat-description"> Computer Vision tools </span>
+              </article>
+
+              <article class="stat-card">
+                <span class="stat-label">AI models</span>
+                <strong>04</strong>
+                <span class="stat-description"> Planned integrations </span>
+              </article>
+
+              <article class="stat-card">
+                <span class="stat-label">Environment</span>
+                <strong>Local</strong>
+                <span class="stat-description"> Browser execution </span>
+              </article>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <h3>Available modules</h3>
+                <p>Select a module to start.</p>
+              </div>
+            </div>
+
+            <div class="modules-grid">
+              <article class="module-card">
+                <div class="module-icon blue">▧</div>
+
+                <span class="module-category"> IMAGE RECOGNITION </span>
+
+                <h3>Image Classifier</h3>
+
+                <p>
+                  Upload an image and classify it using a trained Machine
+                  Learning model.
+                </p>
+
+                <button class="module-button" data-view="classifier">
+                  Open module <span>→</span>
+                </button>
+              </article>
+
+              <article class="module-card">
+                <div class="module-icon purple">◎</div>
+
+                <span class="module-category"> FACIAL LANDMARKS </span>
+
+                <h3>Face Mesh</h3>
+
+                <p>
+                  Detect facial landmarks and visualize the facial mesh in real
+                  time.
+                </p>
+
+                <button class="module-button" data-view="face-mesh">
+                  Open module <span>→</span>
+                </button>
+              </article>
+
+              <article class="module-card">
+                <div class="module-icon orange">◉</div>
+
+                <span class="module-category"> AUGMENTED REALITY </span>
+
+                <h3>Glasses Filter</h3>
+
+                <p>Detect the eyes and apply an interactive glasses filter.</p>
+
+                <button class="module-button" data-view="glasses">
+                  Open module <span>→</span>
+                </button>
+              </article>
+
+              <article class="module-card">
+                <div class="module-icon green"></div>
+
+                <span class="module-category"> HAND TRACKING </span>
+
+                <h3>Hand Gesture</h3>
+
+                <p>
+                  Detect two hands and recognize crossed index fingers to
+                  capture PNG.
+                </p>
+
+                <button class="module-button" data-view="hand-gesture">
+                  Open module <span>→</span>
+                </button>
+              </article>
+            </div>
+
+            <footer class="page-footer">
+              VisionLab · Computer Vision Laboratory
+            </footer>
+          </section>
+
+          <!-- Generic module workspace -->
+          <section id="module-view" class="view" hidden>
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">COMPUTER VISION MODULE</span>
+                <h2 id="module-title">Module</h2>
+                <p id="module-description"></p>
+              </div>
+            </div>
+
+            <div class="workspace-card">
+              <div class="workspace-header">
+                <h3 id="workspace-title">Workspace</h3>
+                <span class="system-badge">
+                  <span></span>
+                  Ready
+                </span>
+              </div>
+
+              <div id="workspace-content" class="workspace-content"></div>
+            </div>
+
+            <button class="back-button" data-view="dashboard">
+              ← Back to dashboard
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- p5.js -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.3.2/lib/p5.js"></script>
+    <!-- ml5.js -->
+    <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+    <!-- app -->
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>
